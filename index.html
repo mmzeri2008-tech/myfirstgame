@@ -161,8 +161,8 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
-      background: rgba(5, 7, 16, 0.68);
+      padding: 14px;
+      background: rgba(5, 7, 16, 0.72);
       backdrop-filter: blur(5px);
       border-radius: 16px;
       z-index: 3;
@@ -176,17 +176,19 @@
 
     .card {
       width: 100%;
-      max-width: 430px;
-      background: rgba(11, 15, 31, 0.94);
+      max-width: 440px;
+      max-height: 92dvh;
+      overflow-y: auto;
+      background: rgba(11, 15, 31, 0.95);
       border: 1px solid rgba(56, 242, 255, 0.32);
       box-shadow: 0 18px 50px rgba(0, 0, 0, 0.65), 0 0 30px rgba(56, 242, 255, 0.12);
       border-radius: 18px;
-      padding: 26px 24px;
+      padding: 20px 20px;
       text-align: center;
     }
 
     .title {
-      font-size: clamp(30px, 6vw, 42px);
+      font-size: clamp(26px, 5.5vw, 38px);
       font-weight: 900;
       letter-spacing: 0.06em;
       text-transform: uppercase;
@@ -194,14 +196,14 @@
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .subtitle {
-      font-size: 14px;
+      font-size: 13px;
       color: var(--text-dim);
-      line-height: 1.45;
-      margin-bottom: 18px;
+      line-height: 1.4;
+      margin-bottom: 14px;
     }
 
     .hints {
@@ -212,7 +214,7 @@
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 12px;
       padding: 12px 14px;
-      margin-bottom: 22px;
+      margin-bottom: 18px;
       font-size: 13px;
       color: var(--text-dim);
     }
@@ -224,19 +226,19 @@
     .summary-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 22px;
+      gap: 10px;
+      margin-bottom: 12px;
     }
 
     .summary-item {
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(255, 255, 255, 0.09);
       border-radius: 12px;
-      padding: 14px 10px;
+      padding: 10px 8px;
     }
 
     .summary-item .num {
-      font-size: 26px;
+      font-size: 22px;
       font-weight: 900;
       font-variant-numeric: tabular-nums;
       color: var(--cyan);
@@ -246,12 +248,137 @@
       color: var(--gold);
     }
 
+    /* Global Scoreboard & Submission */
+    .submit-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .name-input {
+      flex: 1;
+      min-width: 0;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(56, 242, 255, 0.3);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: var(--text-main);
+      font-size: 14px;
+      font-weight: 600;
+      outline: none;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .name-input:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 12px rgba(56, 242, 255, 0.22);
+    }
+
+    .btn-submit {
+      padding: 10px 14px;
+      border: none;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #050814;
+      background: var(--gold);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.55;
+      cursor: default;
+    }
+
+    .btn-submit:not(:disabled):active {
+      transform: scale(0.96);
+    }
+
+    .board-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      text-align: left;
+    }
+
+    .board-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cyan);
+    }
+
+    .board-status {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: none;
+      letter-spacing: 0;
+      color: var(--text-dim);
+    }
+
+    .board-list {
+      list-style: none;
+      max-height: 148px;
+      overflow-y: auto;
+      display: grid;
+      gap: 4px;
+      font-size: 13px;
+    }
+
+    .board-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 8px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.025);
+    }
+
+    .board-row.top1 {
+      background: rgba(255, 212, 59, 0.12);
+      border: 1px solid rgba(255, 212, 59, 0.25);
+    }
+
+    .board-rank {
+      display: inline-block;
+      width: 24px;
+      font-weight: 800;
+      color: var(--text-dim);
+    }
+
+    .board-row.top1 .board-rank {
+      color: var(--gold);
+    }
+
+    .board-name {
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .board-score {
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--cyan);
+    }
+
     .btn-primary {
       width: 100%;
-      padding: 14px 20px;
+      padding: 13px 20px;
       border: none;
       border-radius: 12px;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 800;
       letter-spacing: 0.06em;
       text-transform: uppercase;
@@ -271,8 +398,8 @@
     }
 
     .key-tip {
-      margin-top: 10px;
-      font-size: 12px;
+      margin-top: 8px;
+      font-size: 11px;
       color: var(--text-dim);
     }
   </style>
@@ -307,7 +434,7 @@
     <div class="overlay" id="startOverlay">
       <div class="card">
         <h1 class="title">Neon Dodge</h1>
-        <p class="subtitle">Weave through incoming geometric hazards, grab energy orbs, and keep your multiplier alive.</p>
+        <p class="subtitle">Weave through incoming geometric hazards, grab energy orbs, and climb the global scoreboard.</p>
         <div class="hints">
           <div><strong>Move:</strong> WASD / Arrow Keys, or Touch &amp; Mouse Drag</div>
           <div><strong>Orbs:</strong> Boost score and build up to a 5x streak</div>
@@ -318,7 +445,7 @@
       </div>
     </div>
 
-    <!-- Game Over Screen -->
+    <!-- Game Over Screen + Global Scoreboard -->
     <div class="overlay hidden" id="gameOverOverlay">
       <div class="card">
         <h2 class="title">Game Over</h2>
@@ -329,10 +456,31 @@
             <div class="num" id="finalScoreVal">0</div>
           </div>
           <div class="summary-item best">
-            <div class="stat-label">Best Score</div>
+            <div class="stat-label">Personal Best</div>
             <div class="num" id="finalBestVal">0</div>
           </div>
         </div>
+
+        <form class="submit-row" id="scoreForm">
+          <input
+            class="name-input"
+            id="playerNameInput"
+            type="text"
+            maxlength="16"
+            placeholder="Enter nickname..."
+            autocomplete="nickname"
+          />
+          <button class="btn-submit" id="submitScoreBtn" type="submit">Post Score</button>
+        </form>
+
+        <div class="board-box">
+          <div class="board-header">
+            <span>Top 10 Global Scores</span>
+            <span class="board-status" id="boardStatus">Loading...</span>
+          </div>
+          <ul class="board-list" id="boardList"></ul>
+        </div>
+
         <button class="btn-primary" id="restartBtn" type="button">Play Again</button>
         <div class="key-tip">Press Space to restart instantly</div>
       </div>
@@ -341,7 +489,15 @@
 
   <script>
     (() => {
+      // ============================================================
+      // 1. SUPABASE CONFIGURATION (Replace with your project values)
+      // ============================================================
+      const SUPABASE_URL = 'https://YOUR_PROJECT_REF.supabase.co';
+      const SUPABASE_ANON_KEY = 'YOUR_PUBLIC_ANON_KEY';
+
       const STORAGE_KEY = 'neon_dodge_best_v1';
+      const NAME_STORAGE_KEY = 'neon_dodge_player_name_v1';
+
       const canvas = document.getElementById('gameCanvas');
       const ctx = canvas.getContext('2d');
 
@@ -358,6 +514,140 @@
       const finalScoreEl = document.getElementById('finalScoreVal');
       const finalBestEl = document.getElementById('finalBestVal');
       const overSubtitleEl = document.getElementById('overSubtitle');
+
+      const scoreForm = document.getElementById('scoreForm');
+      const playerNameInput = document.getElementById('playerNameInput');
+      const submitScoreBtn = document.getElementById('submitScoreBtn');
+      const boardStatusEl = document.getElementById('boardStatus');
+      const boardListEl = document.getElementById('boardList');
+
+      // Pre-fill saved nickname
+      try {
+        const savedName = localStorage.getItem(NAME_STORAGE_KEY);
+        if (savedName) playerNameInput.value = savedName;
+      } catch (_) {}
+
+      let lastRunScore = 0;
+      let scoreSubmittedForRun = false;
+
+      function isSupabaseConfigured() {
+        return (
+          SUPABASE_URL.startsWith('https://') &&
+          !SUPABASE_URL.includes('YOUR_PROJECT_REF') &&
+          SUPABASE_ANON_KEY !== 'YOUR_PUBLIC_ANON_KEY'
+        );
+      }
+
+      function renderLeaderboardRows(rows) {
+        boardListEl.innerHTML = '';
+        if (!rows || rows.length === 0) {
+          const li = document.createElement('li');
+          li.className = 'board-row';
+          li.textContent = 'No scores yet — be the first!';
+          boardListEl.appendChild(li);
+          return;
+        }
+
+        rows.forEach((entry, idx) => {
+          const li = document.createElement('li');
+          li.className = idx === 0 ? 'board-row top1' : 'board-row';
+
+          const left = document.createElement('span');
+          const rank = document.createElement('span');
+          rank.className = 'board-rank';
+          rank.textContent = `#${idx + 1}`;
+
+          const name = document.createElement('span');
+          name.className = 'board-name';
+          name.textContent = entry.player;
+
+          left.appendChild(rank);
+          left.appendChild(name);
+
+          const right = document.createElement('span');
+          right.className = 'board-score';
+          right.textContent = Number(entry.score).toLocaleString();
+
+          li.appendChild(left);
+          li.appendChild(right);
+          boardListEl.appendChild(li);
+        });
+      }
+
+      async function loadLeaderboard() {
+        if (!isSupabaseConfigured()) {
+          boardStatusEl.textContent = 'Setup needed';
+          boardListEl.innerHTML =
+            '<li class="board-row">Add your Supabase URL &amp; anon key in index.html to enable global scores.</li>';
+          return;
+        }
+
+        boardStatusEl.textContent = 'Loading...';
+        try {
+          const url = `${SUPABASE_URL}/rest/v1/leaderboard?select=player,score&order=score.desc,created_at.asc&limit=10`;
+          const res = await fetch(url, {
+            headers: {
+              apikey: SUPABASE_ANON_KEY,
+              Authorization: `Bearer ${SUPABASE_ANON_KEY}`
+            }
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const rows = await res.json();
+          renderLeaderboardRows(rows);
+          boardStatusEl.textContent = 'Live';
+        } catch (err) {
+          boardStatusEl.textContent = 'Offline';
+          boardListEl.innerHTML =
+            '<li class="board-row">Could not reach scoreboard right now.</li>';
+        }
+      }
+
+      scoreForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (scoreSubmittedForRun) return;
+
+        if (!isSupabaseConfigured()) {
+          boardStatusEl.textContent = 'Add Supabase keys first';
+          return;
+        }
+
+        const rawName = playerNameInput.value.trim();
+        const cleanName = (rawName || 'Player').slice(0, 16);
+        playerNameInput.value = cleanName;
+
+        try {
+          localStorage.setItem(NAME_STORAGE_KEY, cleanName);
+        } catch (_) {}
+
+        submitScoreBtn.disabled = true;
+        submitScoreBtn.textContent = 'Saving...';
+        boardStatusEl.textContent = 'Submitting...';
+
+        try {
+          const res = await fetch(`${SUPABASE_URL}/rest/v1/leaderboard`, {
+            method: 'POST',
+            headers: {
+              apikey: SUPABASE_ANON_KEY,
+              Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+              'Content-Type': 'application/json',
+              Prefer: 'return=minimal'
+            },
+            body: JSON.stringify({
+              player: cleanName,
+              score: Math.max(0, Math.floor(lastRunScore))
+            })
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+          scoreSubmittedForRun = true;
+          submitScoreBtn.textContent = 'Posted!';
+          await loadLeaderboard();
+        } catch (err) {
+          submitScoreBtn.disabled = false;
+          submitScoreBtn.textContent = 'Retry';
+          boardStatusEl.textContent = 'Save failed';
+        }
+      });
 
       // Lightweight procedural Web Audio synthesizer
       const sound = (() => {
@@ -494,6 +784,7 @@
         orbTimer = 0.25;
         shakeTime = 0;
         shakeIntensity = 0;
+        scoreSubmittedForRun = false;
 
         player.x = width * 0.5;
         player.y = height * 0.5;
@@ -508,7 +799,6 @@
         particles = [];
         popups = [];
 
-        // Seed two initial energy orbs for immediate engagement
         spawnOrb();
         spawnOrb();
         syncHud();
@@ -533,6 +823,8 @@
         spawnBurst(player.x, player.y, '#ff2e93', 24, 260);
 
         const finalInt = Math.floor(score);
+        lastRunScore = finalInt;
+
         let beatBest = false;
         if (finalInt > bestScore) {
           bestScore = finalInt;
@@ -547,10 +839,13 @@
         finalScoreEl.textContent = finalInt.toLocaleString();
         finalBestEl.textContent = bestScore.toLocaleString();
         overSubtitleEl.textContent = beatBest
-          ? 'New high score! Reflexes on point.'
-          : 'Stay moving and keep collecting orbs.';
+          ? 'New personal best! Post your score below.'
+          : 'Post your score to the global leaderboard!';
 
+        submitScoreBtn.disabled = false;
+        submitScoreBtn.textContent = 'Post Score';
         gameOverOverlay.classList.remove('hidden');
+        loadLeaderboard();
       }
 
       function syncHud() {
@@ -596,7 +891,6 @@
         let x = pad + Math.random() * Math.max(40, width - pad * 2);
         let y = pad + Math.random() * Math.max(40, height - pad * 2);
 
-        // Avoid spawning right on top of player
         if (Math.hypot(x - player.x, y - player.y) < 75) {
           x = width - x;
           y = height - y;
@@ -613,7 +907,6 @@
         });
       }
 
-      // Progression: unlocks diagonal bouncers early, pulsing chasers after ~10s
       function pickHazardType() {
         const roll = Math.random();
         if (elapsed < 4.5) {
@@ -631,7 +924,7 @@
 
       function scheduleHazard() {
         const type = pickHazardType();
-        const edge = Math.floor(Math.random() * 4); // 0 top, 1 right, 2 bottom, 3 left
+        const edge = Math.floor(Math.random() * 4);
         const margin = 22;
         let x = 0, y = 0;
 
@@ -653,7 +946,6 @@
         let vx = 0, vy = 0, r = 13;
 
         if (type === 'straight') {
-          // Aim generally toward player's current area with slight spread
           const aimX = player.x + (Math.random() - 0.5) * 140;
           const aimY = player.y + (Math.random() - 0.5) * 140;
           const ang = Math.atan2(aimY - y, aimX - x);
@@ -669,7 +961,6 @@
           vy = Math.sin(ang) * spd;
           r = 14;
         } else {
-          // Pulsing chaser
           const ang = Math.atan2(player.y - y, player.x - x);
           const spd = (140 + Math.random() * 40) * speedScale;
           vx = Math.cos(ang) * spd;
@@ -703,8 +994,10 @@
         });
       }
 
-      // Keyboard controls
+      // Keyboard controls (ignored while typing nickname)
       window.addEventListener('keydown', (e) => {
+        if (document.activeElement === playerNameInput) return;
+
         const k = e.key.toLowerCase();
         if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' ', 'w', 'a', 's', 'd', 'm'].includes(k)) {
           e.preventDefault();
@@ -767,7 +1060,6 @@
           shakeTime = Math.max(0, shakeTime - dt);
         }
 
-        // Update particles and popups even during game over
         for (let i = particles.length - 1; i >= 0; i--) {
           const p = particles[i];
           p.x += p.vx * dt;
@@ -789,7 +1081,6 @@
 
         elapsed += dt;
 
-        // Passive survival score + streak decay
         score += (18 + multiplier * 6) * dt;
         if (multiplier > 1) {
           streakTimer -= dt;
@@ -799,7 +1090,6 @@
           }
         }
 
-        // Player movement (WASD / Arrows or Pointer Drag)
         let ix = 0;
         let iy = 0;
         if (keys.has('w') || keys.has('arrowup')) iy -= 1;
@@ -842,7 +1132,6 @@
         player.x += player.vx * dt;
         player.y += player.vy * dt;
 
-        // Clamp inside arena walls
         const pad = player.r + 6;
         if (player.x < pad) { player.x = pad; player.vx = Math.max(0, player.vx); }
         if (player.x > width - pad) { player.x = width - pad; player.vx = Math.min(0, player.vx); }
@@ -852,7 +1141,6 @@
         player.trail.unshift({ x: player.x, y: player.y });
         if (player.trail.length > 9) player.trail.pop();
 
-        // Spawn timers
         spawnTimer -= dt;
         if (spawnTimer <= 0) {
           scheduleHazard();
@@ -866,7 +1154,6 @@
           orbTimer = 2.1 + Math.random() * 1.4;
         }
 
-        // Update telegraphs
         for (let i = telegraphs.length - 1; i >= 0; i--) {
           const t = telegraphs[i];
           t.timer -= dt;
@@ -876,7 +1163,6 @@
           }
         }
 
-        // Update orbs & check collection
         for (let i = orbs.length - 1; i >= 0; i--) {
           const o = orbs[i];
           o.pulse += dt * 5;
@@ -894,7 +1180,6 @@
           }
         }
 
-        // Update hazards & check collisions
         for (let i = hazards.length - 1; i >= 0; i--) {
           const h = hazards[i];
           h.life -= dt;
@@ -934,7 +1219,6 @@
             h.y += h.vy * dt;
           }
 
-          // Forgiving hit radius (82% of visual radius) for fair arcade feel
           const hitDist = Math.hypot(player.x - h.x, player.y - h.y);
           const effectiveHitR = player.r * 0.78 + h.r * 0.78;
           if (hitDist < effectiveHitR) {
@@ -967,7 +1251,6 @@
         }
         ctx.stroke();
 
-        // Subtle inner border accent
         ctx.strokeStyle = 'rgba(56, 242, 255, 0.16)';
         ctx.lineWidth = 2;
         ctx.strokeRect(6, 6, width - 12, height - 12);
@@ -1045,7 +1328,6 @@
             ctx.fill();
             ctx.stroke();
           } else {
-            // Pulsing spiked chaser
             const pulse = 1 + 0.18 * Math.sin(h.pulsePhase);
             ctx.scale(pulse, pulse);
             const spikes = 6;
@@ -1070,7 +1352,6 @@
       function drawPlayer() {
         if (gameState === 'gameover') return;
 
-        // Motion trail
         for (let i = player.trail.length - 1; i >= 0; i--) {
           const pt = player.trail[i];
           const ratio = 1 - i / player.trail.length;
@@ -1080,7 +1361,6 @@
           ctx.fill();
         }
 
-        // Streak ring around player
         if (multiplier > 1) {
           const frac = Math.max(0, streakTimer / streakDuration);
           ctx.strokeStyle = '#ffd43b';
@@ -1090,7 +1370,6 @@
           ctx.stroke();
         }
 
-        // Core glowing circle
         ctx.save();
         ctx.shadowColor = '#38f2ff';
         ctx.shadowBlur = 18;
